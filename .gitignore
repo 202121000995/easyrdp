@@ -1,0 +1,16 @@
+bin/
+obj/
+*.user
+*.suo
+*.rsuser
+.vs/
+
+# Local tooling and machine-specific connection files
+tools/
+*.rdp
+
+# Local runtime data
+*.db
+*.db-shm
+*.db-wal
+*.rdpcc-backup.json
