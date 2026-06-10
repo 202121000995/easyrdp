@@ -1,0 +1,133 @@
+<Window x:Class="RdpManager.Views.BatchSettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="批量设置"
+        Width="460"
+        Height="560"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F5F7FB"
+        FontFamily="Segoe UI, Microsoft YaHei UI">
+    <Window.Resources>
+        <Style x:Key="LabelText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="#667085" />
+            <Setter Property="FontSize" Value="12" />
+            <Setter Property="Margin" Value="0,0,0,6" />
+        </Style>
+        <Style TargetType="ComboBox">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style TargetType="TextBox">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="VerticalContentAlignment" Value="Center" />
+            <Setter Property="Padding" Value="10,0" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="MinWidth" Value="90" />
+            <Setter Property="Background" Value="#246BFE" />
+            <Setter Property="BorderBrush" Value="#246BFE" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#CBD5E1" />
+            <Setter Property="Foreground" Value="#334155" />
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+    </Window.Resources>
+
+    <Grid Margin="22">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,18">
+            <TextBlock Text="批量设置当前筛选结果" FontSize="20" FontWeight="SemiBold" />
+            <TextBlock Text="将统一更新 DPI 策略和代理方式"
+                       Foreground="#667085"
+                       FontSize="12"
+                       Margin="0,6,0,0" />
+        </StackPanel>
+
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="14" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+            </Grid.RowDefinitions>
+
+            <StackPanel Grid.Row="0" Grid.Column="0" Grid.ColumnSpan="3">
+                <TextBlock Text="DPI 偏好" Style="{StaticResource LabelText}" />
+                <ComboBox x:Name="DpiPreferenceComboBox" SelectedIndex="0">
+                    <ComboBoxItem Content="均衡" />
+                    <ComboBoxItem Content="清晰优先" />
+                    <ComboBoxItem Content="字体优先" />
+                    <ComboBoxItem Content="性能优先" />
+                </ComboBox>
+            </StackPanel>
+
+            <StackPanel Grid.Row="1" Grid.Column="0">
+                <TextBlock Text="代理方式" Style="{StaticResource LabelText}" />
+                <ComboBox x:Name="ProxyModeComboBox" SelectedIndex="0">
+                    <ComboBoxItem Content="直连" />
+                    <ComboBoxItem Content="SOCKS5" />
+                    <ComboBoxItem Content="RD Gateway" />
+                </ComboBox>
+            </StackPanel>
+            <StackPanel Grid.Row="1" Grid.Column="2">
+                <TextBlock Text="代理端口" Style="{StaticResource LabelText}" />
+                <TextBox x:Name="ProxyPortTextBox" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="2" Grid.Column="0" Grid.ColumnSpan="3">
+                <TextBlock Text="代理地址" Style="{StaticResource LabelText}" />
+                <TextBox x:Name="ProxyHostTextBox" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="3" Grid.Column="0">
+                <TextBlock Text="Username" Style="{StaticResource LabelText}" />
+                <TextBox x:Name="UsernameTextBox" />
+            </StackPanel>
+            <StackPanel Grid.Row="3" Grid.Column="2">
+                <TextBlock Text="Domain" Style="{StaticResource LabelText}" />
+                <TextBox x:Name="DomainTextBox" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3">
+                <TextBlock Text="Group path" Style="{StaticResource LabelText}" />
+                <TextBox x:Name="GroupPathTextBox" />
+            </StackPanel>
+
+            <StackPanel Grid.Row="5" Grid.Column="0" Grid.ColumnSpan="3">
+                <TextBlock Text="Tags, comma separated" Style="{StaticResource LabelText}" />
+                <TextBox x:Name="TagsTextBox" />
+            </StackPanel>
+        </Grid>
+
+        <StackPanel Grid.Row="2"
+                    Orientation="Horizontal"
+                    HorizontalAlignment="Right">
+            <Button Content="取消"
+                    Style="{StaticResource SecondaryButton}"
+                    Margin="0,0,10,0"
+                    Click="CancelButton_Click" />
+            <Button Content="应用"
+                    Style="{StaticResource PrimaryButton}"
+                    Click="ApplyButton_Click" />
+        </StackPanel>
+    </Grid>
+</Window>

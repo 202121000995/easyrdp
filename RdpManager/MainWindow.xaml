@@ -1,0 +1,540 @@
+<Window x:Class="RdpManager.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:models="clr-namespace:RdpManager.Models"
+        mc:Ignorable="d"
+        Title="RDP集中化管理工具"
+        MinHeight="760"
+        MinWidth="1220"
+        Height="820"
+        Width="1360"
+        Background="#F5F7FB"
+        FontFamily="Segoe UI, Microsoft YaHei UI">
+    <Window.Resources>
+        <SolidColorBrush x:Key="InkBrush" Color="#172033" />
+        <SolidColorBrush x:Key="MutedBrush" Color="#667085" />
+        <SolidColorBrush x:Key="LineBrush" Color="#E3E8F2" />
+        <SolidColorBrush x:Key="BlueBrush" Color="#246BFE" />
+
+        <Style TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource InkBrush}" />
+            <Setter Property="TextOptions.TextFormattingMode" Value="Display" />
+        </Style>
+
+        <Style x:Key="MutedText" TargetType="TextBlock">
+            <Setter Property="Foreground" Value="{StaticResource MutedBrush}" />
+            <Setter Property="FontSize" Value="12" />
+        </Style>
+
+        <Style x:Key="TitleText" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="22" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+        </Style>
+
+        <Style x:Key="SectionTitle" TargetType="TextBlock">
+            <Setter Property="FontSize" Value="15" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Margin" Value="0,0,0,12" />
+        </Style>
+
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="{StaticResource LineBrush}" />
+            <Setter Property="BorderThickness" Value="1" />
+            <Setter Property="CornerRadius" Value="7" />
+            <Setter Property="Padding" Value="18" />
+            <Setter Property="Effect">
+                <Setter.Value>
+                    <DropShadowEffect BlurRadius="16"
+                                      Direction="270"
+                                      Opacity="0.08"
+                                      ShadowDepth="4"
+                                      Color="#1B2B48" />
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="NavButton" TargetType="Button">
+            <Setter Property="Height" Value="42" />
+            <Setter Property="Margin" Value="12,4" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="HorizontalContentAlignment" Value="Left" />
+            <Setter Property="Background" Value="Transparent" />
+            <Setter Property="BorderBrush" Value="Transparent" />
+            <Setter Property="Foreground" Value="#334155" />
+            <Setter Property="FontSize" Value="13" />
+            <Setter Property="Cursor" Value="Hand" />
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border Background="{TemplateBinding Background}"
+                                BorderBrush="{TemplateBinding BorderBrush}"
+                                BorderThickness="1"
+                                CornerRadius="6">
+                            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}"
+                                              VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}" />
+                        </Border>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style x:Key="PrimaryButton" TargetType="Button">
+            <Setter Property="Height" Value="34" />
+            <Setter Property="MinWidth" Value="90" />
+            <Setter Property="Padding" Value="16,0" />
+            <Setter Property="Background" Value="{StaticResource BlueBrush}" />
+            <Setter Property="BorderBrush" Value="{StaticResource BlueBrush}" />
+            <Setter Property="Foreground" Value="White" />
+            <Setter Property="FontWeight" Value="SemiBold" />
+            <Setter Property="Cursor" Value="Hand" />
+        </Style>
+
+        <Style x:Key="SecondaryButton" TargetType="Button" BasedOn="{StaticResource PrimaryButton}">
+            <Setter Property="Background" Value="White" />
+            <Setter Property="BorderBrush" Value="#CBD5E1" />
+            <Setter Property="Foreground" Value="#334155" />
+            <Setter Property="FontWeight" Value="Normal" />
+        </Style>
+
+        <HierarchicalDataTemplate DataType="{x:Type models:GroupNode}" ItemsSource="{Binding Children}">
+            <TextBlock Text="{Binding Name}" Margin="0,3" />
+        </HierarchicalDataTemplate>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <Border Grid.Column="0"
+                Background="White"
+                BorderBrush="{StaticResource LineBrush}"
+                BorderThickness="0,0,1,0">
+            <DockPanel>
+                <StackPanel DockPanel.Dock="Top" Margin="18,18,18,22">
+                    <TextBlock Text="RDP集中化管理工具"
+                               FontWeight="SemiBold"
+                               FontSize="15" />
+                    <TextBlock Text="高DPI友好的远程桌面平台"
+                               Style="{StaticResource MutedText}"
+                               Margin="0,6,0,0" />
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Bottom" Margin="0,0,0,12">
+                    <Button Content="设置中心" Style="{StaticResource NavButton}" Click="SettingsButton_Click" />
+                    <TextBlock Text="v0.1.0"
+                               Style="{StaticResource MutedText}"
+                               Margin="28,10,0,0" />
+                </StackPanel>
+
+                <StackPanel>
+                    <Button Content="仪表盘" Style="{StaticResource NavButton}" Background="#246BFE" Foreground="White" />
+                    <Button Content="服务器" Style="{StaticResource NavButton}" />
+                    <Button Content="分组管理" Style="{StaticResource NavButton}" Click="GroupManagementButton_Click" />
+                    <Button Content="连接记录" Style="{StaticResource NavButton}" Click="ConnectionHistoryButton_Click" />
+                    <Button Content="告警中心" Style="{StaticResource NavButton}" Click="AlertCenterButton_Click" />
+                    <Button Content="操作审计" Style="{StaticResource NavButton}" Click="AuditLogButton_Click" />
+                    <Button Content="收藏夹" Style="{StaticResource NavButton}" />
+                    <Button Content="批量操作" Style="{StaticResource NavButton}" />
+                    <Button Content="脚本工具" Style="{StaticResource NavButton}" />
+
+                    <TextBlock Text="分组"
+                               Style="{StaticResource MutedText}"
+                               FontWeight="SemiBold"
+                               Margin="28,18,0,8" />
+                    <TreeView ItemsSource="{Binding Groups}"
+                              SelectedItemChanged="TreeView_SelectedItemChanged"
+                              BorderThickness="0"
+                              Background="Transparent"
+                              Margin="18,0,14,0" />
+                </StackPanel>
+            </DockPanel>
+        </Border>
+
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="64" />
+                <RowDefinition Height="*" />
+                <RowDefinition Height="30" />
+            </Grid.RowDefinitions>
+
+            <Border Grid.Row="0"
+                    Background="White"
+                    BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="0,0,0,1">
+                <Grid Margin="22,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="360" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel VerticalAlignment="Center">
+                        <TextBlock Text="欢迎使用 RDP 集中化管理工具"
+                                   Style="{StaticResource TitleText}" />
+                        <TextBlock Text="{Binding CheckSummary}"
+                                   Style="{StaticResource MutedText}"
+                                   Margin="0,4,0,0" />
+                    </StackPanel>
+
+                    <TextBox Grid.Column="1"
+                             Height="34"
+                             VerticalAlignment="Center"
+                             VerticalContentAlignment="Center"
+                             Padding="12,0"
+                             Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}"
+                             ToolTip="支持普通关键词，也支持 tag:production os:2008 status:offline proxy:socks5" />
+
+                    <Button Grid.Column="2"
+                            Content="预检查"
+                            Command="{Binding RefreshStatusCommand}"
+                            Style="{StaticResource SecondaryButton}"
+                            Margin="12,0,8,0" />
+
+                    <Button Grid.Column="3"
+                            Content="连接"
+                            Command="{Binding ConnectCommand}"
+                            Style="{StaticResource PrimaryButton}" />
+                </Grid>
+            </Border>
+
+            <TabControl x:Name="SessionTabs"
+                        Grid.Row="1"
+                        Background="Transparent"
+                        BorderThickness="0">
+                <TabItem Header="管理台">
+                    <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <Grid Margin="22">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="220" />
+                        <RowDefinition Height="*" />
+                    </Grid.RowDefinitions>
+
+                    <UniformGrid Grid.Row="0"
+                                 Columns="4"
+                                 Margin="0,0,0,16">
+                        <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="服务器总数" Style="{StaticResource MutedText}" />
+                                <TextBlock Text="{Binding TotalServers}" FontSize="30" FontWeight="SemiBold" Foreground="#246BFE" Margin="0,8,0,0" />
+                                <TextBlock Text="{Binding OnlineServers, StringFormat=在线 {0}}" Style="{StaticResource MutedText}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="在线服务器" Style="{StaticResource MutedText}" />
+                                <TextBlock Text="{Binding OnlineServers}" FontSize="30" FontWeight="SemiBold" Foreground="#10A37F" Margin="0,8,0,0" />
+                                <TextBlock Text="{Binding OnlineRateText, StringFormat=在线率 {0}}" Style="{StaticResource MutedText}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="未解决告警" Style="{StaticResource MutedText}" />
+                                <TextBlock Text="{Binding OpenAlertCount}" FontSize="30" FontWeight="SemiBold" Foreground="#F59E0B" Margin="0,8,0,0" />
+                                <TextBlock Text="{Binding WarningServers, StringFormat=异常服务器 {0}}" Style="{StaticResource MutedText}" />
+                            </StackPanel>
+                        </Border>
+                        <Border Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="最近连接" Style="{StaticResource MutedText}" />
+                                <TextBlock Text="{Binding RecentConnections}" FontSize="30" FontWeight="SemiBold" Foreground="#7C3AED" Margin="0,8,0,0" />
+                                <TextBlock Text="{Binding FavoriteServers, StringFormat=收藏 {0}}" Style="{StaticResource MutedText}" />
+                            </StackPanel>
+                        </Border>
+                    </UniformGrid>
+
+                    <Grid Grid.Row="1" Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="1.1*" />
+                            <ColumnDefinition Width="1*" />
+                            <ColumnDefinition Width="360" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <DockPanel>
+                                    <TextBlock Text="最近连接" Style="{StaticResource SectionTitle}" />
+                                    <TextBlock DockPanel.Dock="Right" Text="查看全部" Foreground="#246BFE" FontSize="12" />
+                                </DockPanel>
+                                <ItemsControl ItemsSource="{Binding RecentConnectionLogs}">
+                                    <ItemsControl.ItemTemplate>
+                                        <DataTemplate>
+                                            <Grid Margin="0,6">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="*" />
+                                                    <ColumnDefinition Width="Auto" />
+                                                </Grid.ColumnDefinitions>
+                                                <StackPanel>
+                                                    <TextBlock Text="{Binding ServerName}" FontWeight="SemiBold" />
+                                                    <TextBlock Text="{Binding HostPort}" Style="{StaticResource MutedText}" />
+                                                </StackPanel>
+                                                <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                    <TextBlock Text="{Binding Result}" HorizontalAlignment="Right" />
+                                                    <TextBlock Text="{Binding TimestampText}" Style="{StaticResource MutedText}" />
+                                                </StackPanel>
+                                            </Grid>
+                                        </DataTemplate>
+                                    </ItemsControl.ItemTemplate>
+                                </ItemsControl>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource Card}" Margin="0,0,12,0">
+                            <StackPanel>
+                                <TextBlock Text="连接状态分布" Style="{StaticResource SectionTitle}" />
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="130" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <Border Width="108"
+                                            Height="108"
+                                            CornerRadius="54"
+                                            BorderThickness="16"
+                                            BorderBrush="#246BFE"
+                                            HorizontalAlignment="Left"
+                                            VerticalAlignment="Center">
+                                        <StackPanel VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding TotalServers}" FontSize="22" FontWeight="SemiBold" HorizontalAlignment="Center" />
+                                            <TextBlock Text="总数" Style="{StaticResource MutedText}" HorizontalAlignment="Center" />
+                                        </StackPanel>
+                                    </Border>
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                        <TextBlock Text="{Binding OnlineServers, StringFormat=在线 ({0})}" Foreground="#10A37F" Margin="0,3" />
+                                        <TextBlock Text="{Binding OfflineServers, StringFormat=离线 ({0})}" Foreground="#EF4444" Margin="0,3" />
+                                        <TextBlock Text="{Binding WarningServers, StringFormat=告警 ({0})}" Foreground="#F59E0B" Margin="0,3" />
+                                        <TextBlock Text="{Binding OnlineRateText, StringFormat=在线率 {0}}" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                    </StackPanel>
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <Border Grid.Column="2" Style="{StaticResource Card}">
+                            <StackPanel>
+                                <TextBlock Text="快捷操作" Style="{StaticResource SectionTitle}" />
+                                <UniformGrid Columns="2" Rows="3">
+                                    <Button Content="添加服务器" Style="{StaticResource SecondaryButton}" Margin="0,0,8,8" Click="AddServerButton_Click" />
+                                    <Button Content="快速连接" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" />
+                                    <Button Content="批量导入" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="ImportServersButton_Click" />
+                                    <Button Content="RDP文件夹" Style="{StaticResource SecondaryButton}" Margin="0,0,0,8" Click="ImportRdpFolderButton_Click" />
+                                    <Button Content="批量设置" Style="{StaticResource SecondaryButton}" Click="BatchSettingsButton_Click" />
+                                </UniformGrid>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="360" />
+                        </Grid.ColumnDefinitions>
+
+                        <Border Grid.Column="0" Style="{StaticResource Card}" Margin="0,0,12,0">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto" />
+                                    <RowDefinition Height="*" />
+                                </Grid.RowDefinitions>
+
+                                <DockPanel Grid.Row="0" Margin="0,0,0,12">
+                                    <StackPanel>
+                                        <TextBlock Text="服务器列表" Style="{StaticResource SectionTitle}" />
+                                        <TextBlock Text="{Binding ServersView.Count, StringFormat=当前显示 {0} 台服务器}" Style="{StaticResource MutedText}" />
+                                    </StackPanel>
+                                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                                        <Button Content="添加" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="AddServerButton_Click" />
+                                        <Button Content="编辑" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="EditServerButton_Click" />
+                                        <Button Content="删除" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="DeleteServerButton_Click" />
+                                        <Button Content="导入" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="ImportServersButton_Click" />
+                                        <Button Content="RDP文件夹" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="ImportRdpFolderButton_Click" />
+                                        <Button Content="导出CSV" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="ExportCsvButton_Click" />
+                                        <Button Content="批量设置" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="BatchSettingsButton_Click" />
+                                        <Button Content="批量检测" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding BatchProbeCommand}" />
+                                        <Button Content="取消检测" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Command="{Binding CancelMonitorCommand}" />
+                                        <Button Content="备份" Style="{StaticResource SecondaryButton}" Margin="0,0,8,0" Click="ExportBackupButton_Click" />
+                                        <Button Content="恢复" Style="{StaticResource SecondaryButton}" Click="RestoreBackupButton_Click" />
+                                    </StackPanel>
+                                </DockPanel>
+
+                                <DataGrid Grid.Row="1"
+                                          ItemsSource="{Binding ServersView}"
+                                          SelectedItem="{Binding SelectedServer, Mode=TwoWay}"
+                                          AutoGenerateColumns="False"
+                                          IsReadOnly="True"
+                                          CanUserAddRows="False"
+                                          GridLinesVisibility="Horizontal"
+                                          HeadersVisibility="Column"
+                                          RowHeight="38"
+                                          ColumnHeaderHeight="36"
+                                          BorderBrush="{StaticResource LineBrush}"
+                                          BorderThickness="1"
+                                          AlternatingRowBackground="#F8FAFC"
+                                          Background="White">
+                                    <DataGrid.Columns>
+                                        <DataGridTextColumn Header="名称" Binding="{Binding Name}" Width="160" />
+                                        <DataGridTextColumn Header="地址" Binding="{Binding HostPort}" Width="130" />
+                                        <DataGridTextColumn Header="状态" Binding="{Binding Monitor.StatusLabel}" Width="110" />
+                                        <DataGridTextColumn Header="系统" Binding="{Binding OsHint}" Width="160" />
+                                        <DataGridTextColumn Header="DPI策略" Binding="{Binding DpiProfile.ModeLabel}" Width="100" />
+                                        <DataGridTextColumn Header="代理" Binding="{Binding ProxyProfile.ModeLabel}" Width="100" />
+                                        <DataGridTextColumn Header="分组" Binding="{Binding GroupPath}" Width="150" />
+                                        <DataGridTextColumn Header="最近连接" Binding="{Binding LastConnectedText}" Width="140" />
+                                    </DataGrid.Columns>
+                                </DataGrid>
+                            </Grid>
+                        </Border>
+
+                        <Border Grid.Column="1" Style="{StaticResource Card}">
+                            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                                <StackPanel>
+                                    <TextBlock Text="{Binding DetailTitle}" FontSize="20" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding SelectedServer.Description}" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,16" />
+
+                                    <TextBlock Text="连接信息" Style="{StaticResource SectionTitle}" />
+                                    <Grid Margin="0,0,0,16">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="92" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                            <RowDefinition Height="Auto" />
+                                        </Grid.RowDefinitions>
+                                        <TextBlock Text="地址" Style="{StaticResource MutedText}" />
+                                        <TextBlock Grid.Column="1" Text="{Binding SelectedServer.HostPort}" />
+                                        <TextBlock Grid.Row="1" Text="负责人" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{Binding SelectedServer.Owner}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="2" Text="分组" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{Binding SelectedServer.GroupPath}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="3" Text="标签" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="3" Grid.Column="1" Text="{Binding SelectedServer.TagText}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="4" Text="凭据" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="4" Grid.Column="1" Text="{Binding SelectedServer.Credential.DisplayName}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                        <TextBlock Grid.Row="5" Text="证书" Style="{StaticResource MutedText}" Margin="0,8,0,0" />
+                                        <TextBlock Grid.Row="5" Grid.Column="1" Text="{Binding SelectedServer.PinnedCertificateThumbprint}" Margin="0,8,0,0" TextWrapping="Wrap" />
+                                    </Grid>
+
+                                    <TextBlock Text="服务器连接历史" Style="{StaticResource SectionTitle}" />
+                                    <ItemsControl ItemsSource="{Binding SelectedServerConnectionLogs}" Margin="0,0,0,16">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,6">
+                                                    <Grid>
+                                                        <Grid.ColumnDefinitions>
+                                                            <ColumnDefinition Width="*" />
+                                                            <ColumnDefinition Width="Auto" />
+                                                        </Grid.ColumnDefinitions>
+                                                        <StackPanel>
+                                                            <TextBlock Text="{Binding Result}" FontWeight="SemiBold" />
+                                                            <TextBlock Text="{Binding Message}" Style="{StaticResource MutedText}" TextWrapping="Wrap" />
+                                                        </StackPanel>
+                                                        <TextBlock Grid.Column="1" Text="{Binding TimestampText}" Style="{StaticResource MutedText}" Margin="12,0,0,0" />
+                                                    </Grid>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock Text="DPI策略" Style="{StaticResource SectionTitle}" />
+                                    <TextBlock Text="{Binding SelectedServer.DpiProfile.Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding SelectedServer.DpiProfile.Summary}" Style="{StaticResource MutedText}" TextWrapping="Wrap" Margin="0,6,0,8" />
+                                    <UniformGrid Columns="2" Margin="0,0,0,16">
+                                        <TextBlock Text="{Binding SelectedServer.DpiProfile.Resolution}" />
+                                        <TextBlock Text="{Binding SelectedServer.DpiProfile.DesktopScaleFactor, StringFormat=缩放 {0}%}" />
+                                        <TextBlock Text="{Binding SelectedServer.DpiProfile.SmartSizing, StringFormat=智能缩放 {0}}" />
+                                        <TextBlock Text="{Binding SelectedServer.DpiProfile.DynamicResolution, StringFormat=动态分辨率 {0}}" />
+                                    </UniformGrid>
+
+                                    <TextBlock Text="代理链路" Style="{StaticResource SectionTitle}" />
+                                    <TextBlock Text="{Binding SelectedServer.ProxyProfile.Name}" FontWeight="SemiBold" />
+                                    <TextBlock Text="{Binding SelectedServer.ProxyProfile.Endpoint}" Style="{StaticResource MutedText}" Margin="0,6,0,16" />
+
+                                    <TextBlock Text="监控状态" Style="{StaticResource SectionTitle}" />
+                                    <UniformGrid Columns="2" Margin="0,0,0,16">
+                                        <TextBlock Text="{Binding SelectedServer.Monitor.StatusLabel}" FontWeight="SemiBold" />
+                                        <TextBlock Text="{Binding SelectedServer.Monitor.PingLatencyMs, StringFormat=Ping {0} ms}" />
+                                        <TextBlock Text="{Binding SelectedServer.Monitor.RdpPortLatencyMs, StringFormat=3389 {0} ms}" />
+                                        <TextBlock Text="{Binding SelectedServer.Monitor.HandshakeMs, StringFormat=握手 {0} ms}" />
+                                    </UniformGrid>
+
+                                    <TextBlock Text="预检查输出" Style="{StaticResource SectionTitle}" />
+                                    <TextBlock Text="{Binding CheckSummary}" TextWrapping="Wrap" />
+                                    <ItemsControl ItemsSource="{Binding ActiveSettings.RdpProperties}" Margin="0,8,0,0">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <TextBlock Text="{Binding}" FontFamily="Consolas" FontSize="12" Foreground="#475569" />
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock Text="最近告警" Style="{StaticResource SectionTitle}" Margin="0,18,0,12" />
+                                    <ItemsControl ItemsSource="{Binding RecentAlerts}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,6">
+                                                    <StackPanel>
+                                                        <DockPanel>
+                                                            <TextBlock Text="{Binding ServerName}" FontWeight="SemiBold" />
+                                                            <TextBlock DockPanel.Dock="Right" Text="{Binding LevelText}" Foreground="#F59E0B" />
+                                                        </DockPanel>
+                                                        <TextBlock Text="{Binding Message}" Style="{StaticResource MutedText}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding CreatedText}" Style="{StaticResource MutedText}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+
+                                    <TextBlock Text="操作审计" Style="{StaticResource SectionTitle}" Margin="0,18,0,12" />
+                                    <ItemsControl ItemsSource="{Binding RecentAuditLogs}">
+                                        <ItemsControl.ItemTemplate>
+                                            <DataTemplate>
+                                                <Border BorderBrush="#E2E8F0" BorderThickness="0,0,0,1" Padding="0,6">
+                                                    <StackPanel>
+                                                        <DockPanel>
+                                                            <TextBlock Text="{Binding Action}" FontWeight="SemiBold" />
+                                                            <TextBlock DockPanel.Dock="Right" Text="{Binding Result}" Foreground="#246BFE" />
+                                                        </DockPanel>
+                                                        <TextBlock Text="{Binding TargetName}" Style="{StaticResource MutedText}" />
+                                                        <TextBlock Text="{Binding Details}" Style="{StaticResource MutedText}" TextWrapping="Wrap" />
+                                                        <TextBlock Text="{Binding TimestampText}" Style="{StaticResource MutedText}" />
+                                                    </StackPanel>
+                                                </Border>
+                                            </DataTemplate>
+                                        </ItemsControl.ItemTemplate>
+                                    </ItemsControl>
+                                </StackPanel>
+                            </ScrollViewer>
+                        </Border>
+                    </Grid>
+                </Grid>
+                    </ScrollViewer>
+                </TabItem>
+            </TabControl>
+
+            <Border Grid.Row="2"
+                    Background="White"
+                    BorderBrush="{StaticResource LineBrush}"
+                    BorderThickness="0,1,0,0">
+                <DockPanel Margin="18,0">
+                    <TextBlock Text="{Binding ConnectionStatusText}" Style="{StaticResource MutedText}" VerticalAlignment="Center" />
+                    <TextBlock DockPanel.Dock="Right"
+                               Text="{Binding TotalServers, StringFormat=已加载 {0} 台服务器}"
+                               Style="{StaticResource MutedText}"
+                               VerticalAlignment="Center" />
+                </DockPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

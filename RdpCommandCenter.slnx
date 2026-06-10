@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="RdpManager.Cli/RdpManager.Cli.csproj" />
+  <Project Path="RdpManager/RdpManager.csproj" />
+</Solution>

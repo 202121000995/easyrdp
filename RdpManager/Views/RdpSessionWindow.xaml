@@ -1,0 +1,14 @@
+<Window x:Class="RdpManager.Views.RdpSessionWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wfi="clr-namespace:System.Windows.Forms.Integration;assembly=WindowsFormsIntegration"
+        Width="1280"
+        Height="800"
+        MinWidth="900"
+        MinHeight="560"
+        Background="#111827"
+        WindowStartupLocation="CenterOwner">
+    <Grid>
+        <WindowsFormsHost x:Name="RdpHost" />
+    </Grid>
+</Window>
